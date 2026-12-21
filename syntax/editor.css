@@ -1,0 +1,21 @@
+.python-input{position:relative;min-width:0;flex:1;background:var(--editor);border-radius:5px;--key:#c6a5ea;--fn:#ebcf92;--str:#e6ac8a;--num:#aed39b;--comment:#91ab8a;--built:#83bfee;--prop:#a5d9ef}
+.light .python-input{--key:#804199;--fn:#85570c;--str:#a33e28;--num:#14694c;--comment:#50734c;--built:#1e60a0;--prop:#225d79}
+.python-input pre,.python-input textarea{display:block;box-sizing:border-box;width:100%;margin:0;padding:12px;white-space:pre;overflow-wrap:normal;word-break:normal;tab-size:4;font:14px/21px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none;letter-spacing:normal;text-align:left;direction:ltr}
+.python-input pre{position:absolute;inset:0;height:100%;overflow:hidden;pointer-events:none;color:var(--text);background:transparent;visibility:hidden}
+.python-input textarea{position:relative;background:transparent;color:var(--text);caret-color:var(--text);overflow:auto}
+.python-input.painted pre{visibility:visible}
+.python-input.painted textarea{color:transparent;-webkit-text-fill-color:transparent}
+.python-input textarea::selection{background:rgba(95,154,224,.32)}
+.python-input textarea::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+details .python-input{border:1px solid var(--line);margin:10px 0}
+#custom{border:0;height:126px}
+.editor .lines{height:auto;align-self:stretch;position:relative;min-width:42px;padding:0;font:12px/21px ui-monospace,Menlo,monospace}
+.lines>div{position:absolute;inset:0;padding:12px 8px;overflow:hidden}
+.cm-keyword,.cm-meta{color:var(--key)}
+.cm-def,.cm-call{color:var(--fn)}
+.cm-string,.cm-string-2{color:var(--str)}
+.cm-number{color:var(--num)}
+.cm-comment{color:var(--comment)}
+.cm-builtin,.cm-atom{color:var(--built)}
+.cm-property,.cm-variable-2{color:var(--prop)}
+@media(forced-colors:active){.python-input.painted pre{display:none}.python-input.painted textarea{color:CanvasText;-webkit-text-fill-color:CanvasText}}
