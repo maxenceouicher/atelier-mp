@@ -7,8 +7,8 @@ function tick(){
    const r=rec(q.id),ms=(r.fraction||0)+elapsed;
    r.seconds+=Math.floor(ms/1000);r.fraction=ms%1000;
   }
-  if(mode)remaining-=elapsed;
-  if(mode&&remaining<=0){running=false;mode=false;if(q)openQ(q);save()}
+  if(mode){remaining-=elapsed;if(q&&exam)exam.times[q.id]=(exam.times[q.id]||0)+elapsed}
+  if(mode&&remaining<=0){running=false;mode=false;finishExam();if(q)openQ(q);save()}
  }
  const seconds=mode?Math.ceil(remaining/1000):q?rec(q.id).seconds:0;
  $('timer').textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -26,7 +26,7 @@ $('resetTime').onclick=()=>{
 };
 $('contest').onclick=()=>{
  if(mode&&!confirm('Terminer le mode concours ?'))return;
- pauseTime();mode=!mode;remaining=7200000;running=mode;tick();if(q)openQ(q)
+ pauseTime();mode=!mode;remaining=7200000;running=mode;if(mode)beginExam();else finishExam();tick();if(q)openQ(q)
 };
 document.addEventListener('visibilitychange',()=>{if(!mode&&document.hidden)pauseTime();else tick()});
 window.addEventListener('pagehide',pauseTime);
@@ -65,7 +65,7 @@ function jump(){
 }
 function showSheet(){
  request++;reading=false;$('statement').hidden=false;$('book').hidden=true;
- $('reading').textContent='Sujet intégral';$('statementPane').scrollTop=0;
+ $('reading').textContent=subject?.category==='extrait'?'Lire l’extrait':'Sujet intégral';$('statementPane').scrollTop=0;
 }
 $('reading').onclick=()=>reading?showSheet():readBook(true);
 $('jump').onclick=()=>reading?jump():readBook();

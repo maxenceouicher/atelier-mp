@@ -1,0 +1,17 @@
+<p>Extrait reformulé · Centrale 2022</p><h3 id="original-1">Question 1 · Longueur du circuit</h3><p>Écrire longueur(c,d) pour calculer en mètres la distance parcourue.</p><pre class="given">def longueur(c,d):
+    pass</pre><p>Une liste code un circuit. A avance de d mètres, G et D tournent de 90° à gauche ou à droite sans avancer. Par exemple, <code>["A","G","A","D"]</code> comporte deux portions droites.</p><h3 id="original-2">Question 2 · Virages consécutifs</h3><p>Appliquer représentation_minimale à ["A","A","G","D","G","G","G","A"]. Que mesure nbG ?</p><pre class="given">def représentation_minimale(c):
+    virages = [[],["G"],["G","G"],["D"]]
+    nbG = 0
+    res = []
+    for a in c:
+        if a == "A":
+            res.extend(virages[nbG])
+            nbG = 0
+            res.append("A")
+        elif a == "G":
+            nbG = (nbG + 1) % 4
+        else:
+            nbG = (nbG - 1) % 4
+    res.extend(virages[nbG])
+    return res</pre><h3 id="original-3">Question 3 · Représentation minimale</h3><p>Expliquer en quelques lignes le rôle de la fonction proposée.</p><h3 id="original-4">Question 4 · Demi-tour</h3><p>Détecter un demi-tour dans la représentation minimale.</p><pre class="given">def contient_demi_tour(c):
+    pass</pre>

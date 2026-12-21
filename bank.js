@@ -1123,6 +1123,318 @@ const bank={
      "context": "<p>Les textes sont des listes de caractères. Dans l’annale, utiliser les opérations élémentaires sur listes et dictionnaires (indexation, len, égalité, tranches, append, pop, range) et justifier les coûts de copie. Une tranche tr représente le remplacement d’un sous-texte avant par un sous-texte après, avec leurs positions dans les deux textes. Les fonctions tranche(a,u,b,v), avant(tr), après(tr), début_avant(tr), début_après(tr), fin_avant(tr), fin_après(tr) sont admises.</p><pre class=\"given\"><code># représentation d’une tranche\ntr = {&#x27;début_avant&#x27;: a, &#x27;avant&#x27;: u,\n      &#x27;début_après&#x27;: b, &#x27;après&#x27;: v}</code></pre><p>Un différentiel est une liste de tranches non vides, ordonnées et strictement séparées dans chacun des textes ; avant et après d’une tranche n’ont aucun caractère commun. Entre les tranches (ainsi qu’avant la première et après la dernière), les sous-textes sont identiques. Le poids est la somme des longueurs de tous les sous-textes modifiés. Seules insertion et suppression coûtent 1 ; pas de substitution à coût 1.</p>"
     }
    ]
+  },
+  {
+   "id": "c22",
+   "concours": "Centrale 2022",
+   "title": "Circuits de Formule 1",
+   "category": "extrait",
+   "minutes": 35,
+   "url": "https://www.doc-solus.fr/prepa/sci/adc/pdf/enonces.pdf/2022/PC_INFO_CENTRALE_1_2022.enonce.pdf",
+   "questions": [
+    {
+     "id": "c22-1",
+     "number": 1,
+     "title": "Longueur du circuit",
+     "section": "Circuits de Formule 1 · Extrait",
+     "statement": "<p>Écrire longueur(c,d) pour calculer en mètres la distance parcourue.</p>",
+     "context": "<p>Une liste code un circuit. A avance de d mètres, G et D tournent de 90° à gauche ou à droite sans avancer. Par exemple, <code>[\"A\",\"G\",\"A\",\"D\"]</code> comporte deux portions droites.</p>",
+     "signature": "def longueur(c,d):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Chaque A ajoute d"
+     ],
+     "check": "Chaque A ajoute d. Autre méthode, accumuler d dans une boucle pour chaque A. Temps linéaire et espace constant."
+    },
+    {
+     "id": "c22-2",
+     "number": 2,
+     "title": "Virages consécutifs",
+     "section": "Circuits de Formule 1 · Extrait",
+     "statement": "<p>Appliquer représentation_minimale à [\"A\",\"A\",\"G\",\"D\",\"G\",\"G\",\"G\",\"A\"]. Que mesure nbG ?</p>",
+     "context": "<p>Une liste code un circuit. A avance de d mètres, G et D tournent de 90° à gauche ou à droite sans avancer. Par exemple, <code>[\"A\",\"G\",\"A\",\"D\"]</code> comporte deux portions droites.</p><pre class=\"given\">def représentation_minimale(c):\n    virages = [[],[\"G\"],[\"G\",\"G\"],[\"D\"]]\n    nbG = 0\n    res = []\n    for a in c:\n        if a == \"A\":\n            res.extend(virages[nbG])\n            nbG = 0\n            res.append(\"A\")\n        elif a == \"G\":\n            nbG = (nbG + 1) % 4\n        else:\n            nbG = (nbG - 1) % 4\n    res.extend(virages[nbG])\n    return res</pre>",
+     "signature": "",
+     "kind": "texte",
+     "auto": false,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Un tour vaut quatre quarts"
+     ],
+     "check": "Un tour vaut quatre quarts. Le solde vaut 3 modulo 4, soit D. Résultat : [\"A\",\"A\",\"D\",\"A\"]."
+    },
+    {
+     "id": "c22-3",
+     "number": 3,
+     "title": "Représentation minimale",
+     "section": "Circuits de Formule 1 · Extrait",
+     "statement": "<p>Expliquer en quelques lignes le rôle de la fonction proposée.</p>",
+     "context": "<p>Une liste code un circuit. A avance de d mètres, G et D tournent de 90° à gauche ou à droite sans avancer. Par exemple, <code>[\"A\",\"G\",\"A\",\"D\"]</code> comporte deux portions droites.</p><pre class=\"given\">def représentation_minimale(c):\n    virages = [[],[\"G\"],[\"G\",\"G\"],[\"D\"]]\n    nbG = 0\n    res = []\n    for a in c:\n        if a == \"A\":\n            res.extend(virages[nbG])\n            nbG = 0\n            res.append(\"A\")\n        elif a == \"G\":\n            nbG = (nbG + 1) % 4\n        else:\n            nbG = (nbG - 1) % 4\n    res.extend(virages[nbG])\n    return res</pre>",
+     "signature": "",
+     "kind": "texte",
+     "auto": false,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Entre deux avancées, additionner les rotations modulo 4"
+     ],
+     "check": "Entre deux avancées, additionner les rotations modulo 4. Les quatre orientations se codent par rien, G, GG et D. Chaque bloc utilise ainsi le minimum de virages sans changer le déplacement."
+    },
+    {
+     "id": "c22-4",
+     "number": 4,
+     "title": "Demi-tour",
+     "section": "Circuits de Formule 1 · Extrait",
+     "statement": "<p>Détecter un demi-tour dans la représentation minimale.</p>",
+     "context": "<p>Une liste code un circuit. A avance de d mètres, G et D tournent de 90° à gauche ou à droite sans avancer. Par exemple, <code>[\"A\",\"G\",\"A\",\"D\"]</code> comporte deux portions droites.</p><pre class=\"given\">def représentation_minimale(c):\n    virages = [[],[\"G\"],[\"G\",\"G\"],[\"D\"]]\n    nbG = 0\n    res = []\n    for a in c:\n        if a == \"A\":\n            res.extend(virages[nbG])\n            nbG = 0\n            res.append(\"A\")\n        elif a == \"G\":\n            nbG = (nbG + 1) % 4\n        else:\n            nbG = (nbG - 1) % 4\n    res.extend(virages[nbG])\n    return res</pre>",
+     "signature": "def contient_demi_tour(c):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Un demi-tour équivaut à deux quarts modulo quatre"
+     ],
+     "check": "Un demi-tour équivaut à deux quarts modulo quatre. Une autre solution consiste à chercher deux G consécutifs après réduction."
+    }
+   ]
+  },
+  {
+   "id": "i24",
+   "concours": "CCINP 2024",
+   "title": "Awalé · filière PC",
+   "category": "extrait",
+   "minutes": 30,
+   "url": "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2024/PC/2024_PC5IN.pdf",
+   "questions": [
+    {
+     "id": "i24-4",
+     "number": 4,
+     "title": "Joueur actif",
+     "section": "Awalé · filière PC · Extrait",
+     "statement": "<p>Justifier la parité du tour du premier joueur et renvoyer un booléen.</p>",
+     "context": "<p>Le jeu est un dictionnaire. Le joueur 1 commence au tour 0. Le joueur actif possède les six premières cases. Le stock initial est de 48 graines.<pre class=\"given\">jeu = {\"joueur1\":\"Alice\", \"joueur2\":\"Bob\",\n       \"score\":[0,0], \"n\":0, \"plateau\":[4]*12}</pre></p>",
+     "signature": "def tour_joueur1(jeu):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Le tour initial est pair"
+     ],
+     "check": "Le tour initial est pair. Chaque paire de coups redonne la main au premier joueur. On peut aussi tester le bit de poids faible."
+    },
+    {
+     "id": "i24-5",
+     "number": 5,
+     "title": "Rotation du plateau",
+     "section": "Awalé · filière PC · Extrait",
+     "statement": "<p>Échanger les deux moitiés du plateau dans le dictionnaire, sans renvoyer de valeur.</p>",
+     "context": "<p>Le jeu est un dictionnaire. Le joueur 1 commence au tour 0. Le joueur actif possède les six premières cases. Le stock initial est de 48 graines.<pre class=\"given\">jeu = {\"joueur1\":\"Alice\", \"joueur2\":\"Bob\",\n       \"score\":[0,0], \"n\":0, \"plateau\":[4]*12}</pre></p>",
+     "signature": "def tourner_plateau(jeu):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Découper à l’indice 6"
+     ],
+     "check": "Découper à l’indice 6. Autre méthode, échanger chaque case i avec i+6 pour i allant de 0 à 5."
+    },
+    {
+     "id": "i24-6",
+     "number": 6,
+     "title": "Codage des graines",
+     "section": "Awalé · filière PC · Extrait",
+     "statement": "<p>Donner un majorant du nombre de graines dans une case et la taille du codage binaire correspondant.</p>",
+     "context": "<p>Le jeu est un dictionnaire. Le joueur 1 commence au tour 0. Le joueur actif possède les six premières cases. Le stock initial est de 48 graines.<pre class=\"given\">jeu = {\"joueur1\":\"Alice\", \"joueur2\":\"Bob\",\n       \"score\":[0,0], \"n\":0, \"plateau\":[4]*12}</pre></p>",
+     "signature": "",
+     "kind": "texte",
+     "auto": false,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Le stock total est de 48"
+     ],
+     "check": "Le stock total est de 48. Il faut représenter les entiers de 0 à 48, donc 49 valeurs. Cinq bits offrent 32 codes et six en offrent 64."
+    },
+    {
+     "id": "i24-7",
+     "number": 7,
+     "title": "Copie profonde",
+     "section": "Awalé · filière PC · Extrait",
+     "statement": "<p>Copier le jeu sans partager ses listes et sans utiliser deepcopy.</p>",
+     "context": "<p>Le jeu est un dictionnaire. Le joueur 1 commence au tour 0. Le joueur actif possède les six premières cases. Le stock initial est de 48 graines.<pre class=\"given\">jeu = {\"joueur1\":\"Alice\", \"joueur2\":\"Bob\",\n       \"score\":[0,0], \"n\":0, \"plateau\":[4]*12}</pre></p>",
+     "signature": "def copie(jeu):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Les nombres et chaînes sont immuables"
+     ],
+     "check": "Les nombres et chaînes sont immuables. Autre méthode, copier le dictionnaire puis remplacer score et plateau par des copies indépendantes."
+    }
+   ]
+  },
+  {
+   "id": "m22",
+   "concours": "Mines-Ponts 2022",
+   "title": "Aimantation et dichotomie",
+   "category": "extrait",
+   "minutes": 35,
+   "url": "https://groupe-reussite.fr/ressources/wp-content/uploads/Annales/mines/info/mp-pc-psi/mines-info-2022-sujet.pdf",
+   "questions": [
+    {
+     "id": "m22-1",
+     "number": 1,
+     "title": "Imports ciblés",
+     "section": "Aimantation et dichotomie · Extrait",
+     "statement": "<p>Importer uniquement exp et tanh depuis math, puis randrange et random depuis random.</p>",
+     "context": "<p>L’aimantation réduite vérifie m = tanh(m/t), avec t strictement positif. On cherche une racine d’une fonction continue sur un intervalle où elle est unique. Pour la dichotomie, supposer que les valeurs aux bornes sont de signes opposés ou nulles.</p>",
+     "signature": "",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Utiliser from … import pour obtenir directement les quatre noms"
+     ],
+     "check": "Utiliser from … import pour obtenir directement les quatre noms. Les tests contrôlent leur identité, vérifie aussi la restriction sur les imports."
+    },
+    {
+     "id": "m22-2",
+     "number": 2,
+     "title": "Équation réduite",
+     "section": "Aimantation et dichotomie · Extrait",
+     "statement": "<p>Exprimer le problème sous la forme f(x,t)=0. Pour les tests, choisir le signe x − tanh(x/t).</p>",
+     "context": "<p>L’aimantation réduite vérifie m = tanh(m/t), avec t strictement positif. On cherche une racine d’une fonction continue sur un intervalle où elle est unique. Pour la dichotomie, supposer que les valeurs aux bornes sont de signes opposés ou nulles.</p>",
+     "signature": "def f(x,t):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Soustraire le membre de droite"
+     ],
+     "check": "Soustraire le membre de droite. L’opposé a les mêmes racines mais les tests utilisent la convention annoncée."
+    },
+    {
+     "id": "m22-3",
+     "number": 3,
+     "title": "Recherche par dichotomie",
+     "section": "Aimantation et dichotomie · Extrait",
+     "statement": "<p>Calculer une racine à eps près sur [a,b] pour t fixé, avec eps positif.</p>",
+     "context": "<p>L’aimantation réduite vérifie m = tanh(m/t), avec t strictement positif. On cherche une racine d’une fonction continue sur un intervalle où elle est unique. Pour la dichotomie, supposer que les valeurs aux bornes sont de signes opposés ou nulles.</p>",
+     "signature": "def dicho(f,t,a,b,eps):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Conserver un intervalle contenant un changement de signe"
+     ],
+     "check": "Conserver un intervalle contenant un changement de signe. Après chaque division par deux, le milieu est à une demi-largeur au plus de la racine. Variante récursive possible avec une pile logarithmique."
+    },
+    {
+     "id": "m22-4",
+     "number": 4,
+     "title": "Coût de la recherche",
+     "section": "Aimantation et dichotomie · Extrait",
+     "statement": "<p>Exprimer la complexité temporelle en fonction de a, b et eps.</p>",
+     "context": "<p>L’aimantation réduite vérifie m = tanh(m/t), avec t strictement positif. On cherche une racine d’une fonction continue sur un intervalle où elle est unique. Pour la dichotomie, supposer que les valeurs aux bornes sont de signes opposés ou nulles.</p>",
+     "signature": "",
+     "kind": "texte",
+     "auto": false,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Après k tours la largeur vaut (b−a)/2ᵏ"
+     ],
+     "check": "Après k tours la largeur vaut (b−a)/2ᵏ. Résoudre cette inégalité pour atteindre 2 eps donne un coût en O(1 + log⁺((b−a)/eps)) si f est de coût constant."
+    }
+   ]
+  },
+  {
+   "id": "x22",
+   "concours": "X-ENS 2022",
+   "title": "Profils de grottes",
+   "category": "extrait",
+   "minutes": 45,
+   "url": "https://www.doc-solus.fr/prepa/sci/adc/pdf/enonces.pdf/2022/PC_INFO_X_1_2022.enonce.pdf",
+   "questions": [
+    {
+     "id": "x22-1",
+     "number": 1,
+     "title": "Rebroussements",
+     "section": "Profils de grottes · Extrait",
+     "statement": "<p>Vérifier qu’aucun pas n’annule immédiatement le précédent, parois incluses.</p>",
+     "context": "<p>Depuis (0,0), avancer par pas unitaires H, B, G, D. L’abscisse augmente vers la droite, l’ordonnée vers le bas. Le profil contient un D. Les parois prolongent le trajet par B à gauche et H à droite. Pas de dictionnaire ni d’ensemble.</p>",
+     "signature": "def est_sans_rebroussement(g):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Garder la dernière direction, initialement B"
+     ],
+     "check": "Garder la dernière direction, initialement B. Autre méthode, parcourir les paires voisines de la liste augmentée des deux parois."
+    },
+    {
+     "id": "x22-2",
+     "number": 2,
+     "title": "Vallées",
+     "section": "Profils de grottes · Extrait",
+     "statement": "<p>Reconnaître un profil sans rebroussement, sans G, descendant ou horizontal puis montant ou horizontal.</p>",
+     "context": "<p>Depuis (0,0), avancer par pas unitaires H, B, G, D. L’abscisse augmente vers la droite, l’ordonnée vers le bas. Le profil contient un D. Les parois prolongent le trajet par B à gauche et H à droite. Pas de dictionnaire ni d’ensemble.</p>",
+     "signature": "def est_une_vallee(g):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Mémoriser le premier H et refuser tout B ultérieur"
+     ],
+     "check": "Mémoriser le premier H et refuser tout B ultérieur. On peut aussi chercher une coupure entre deux phases et vérifier les rebroussements séparément."
+    },
+    {
+     "id": "x22-3",
+     "number": 3,
+     "title": "Point voisin",
+     "section": "Profils de grottes · Extrait",
+     "statement": "<p>Calculer les coordonnées obtenues après un seul pas d depuis (x,y).</p>",
+     "context": "<p>Depuis (0,0), avancer par pas unitaires H, B, G, D. L’abscisse augmente vers la droite, l’ordonnée vers le bas. Le profil contient un D. Les parois prolongent le trajet par B à gauche et H à droite. Pas de dictionnaire ni d’ensemble.</p>",
+     "signature": "def voisin(x,y,d):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Une seule coordonnée varie de 1"
+     ],
+     "check": "Une seule coordonnée varie de 1. Une suite de quatre conditions explicites donne le même résultat en temps constant."
+    },
+    {
+     "id": "x22-4",
+     "number": 4,
+     "title": "Sommets du profil",
+     "section": "Profils de grottes · Extrait",
+     "statement": "<p>Construire la liste de tous les points visités, origine et arrivée comprises.</p>",
+     "context": "<p>Depuis (0,0), avancer par pas unitaires H, B, G, D. L’abscisse augmente vers la droite, l’ordonnée vers le bas. Le profil contient un D. Les parois prolongent le trajet par B à gauche et H à droite. Pas de dictionnaire ni d’ensemble.</p>",
+     "signature": "def liste_des_points(g):\n    pass",
+     "kind": "python",
+     "auto": true,
+     "hints": [
+      "Reprends la définition dans le contexte.",
+      "Simule un petit exemple à la main.",
+      "Initialiser avec l’origine puis ajouter le voisin du dernier point"
+     ],
+     "check": "Initialiser avec l’origine puis ajouter le voisin du dernier point. Variante, mettre à jour deux coordonnées locales. Les n+1 points demandent un espace linéaire."
+    }
+   ]
   }
  ],
  "tests": {
@@ -1571,6 +1883,162 @@ const bank={
     "code_bonus([True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True],)",
     "assert code_bonus([True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True],) == 1048575, \"résultat différent de la référence\""
    ]
+  ],
+  "c22-1": [
+   [
+    "Cas 1",
+    "assert longueur([],2)==0"
+   ],
+   [
+    "Cas 2",
+    "assert longueur([\"A\",\"G\",\"A\"],7)==14"
+   ],
+   [
+    "Cas 3",
+    "assert longueur([\"D\",\"G\"],4)==0"
+   ]
+  ],
+  "c22-4": [
+   [
+    "Cas 1",
+    "assert contient_demi_tour(list(\"ADDA\"))==True"
+   ],
+   [
+    "Cas 2",
+    "assert contient_demi_tour(list(\"GGGA\"))==False"
+   ],
+   [
+    "Cas 3",
+    "assert contient_demi_tour(list(\"AGG\"))==True"
+   ]
+  ],
+  "i24-4": [
+   [
+    "Cas 1",
+    "assert tour_joueur1(dict(n=0,score=[0,0],plateau=[4]*12,joueur1=\"A\",joueur2=\"B\")) is True"
+   ],
+   [
+    "Cas 2",
+    "assert tour_joueur1(dict(n=1,score=[0,0],plateau=[4]*12,joueur1=\"A\",joueur2=\"B\")) is False"
+   ],
+   [
+    "Cas 3",
+    "assert tour_joueur1(dict(n=18,score=[0,0],plateau=[4]*12,joueur1=\"A\",joueur2=\"B\")) is True"
+   ]
+  ],
+  "i24-5": [
+   [
+    "Cas 1",
+    "j=dict(n=0,plateau=list(range(12)),score=[0,0],joueur1=\"A\",joueur2=\"B\");assert tourner_plateau(j)==None;assert j[\"plateau\"]==list(range(6,12))+list(range(6))"
+   ],
+   [
+    "Cas 2",
+    "j=dict(n=0,plateau=[4]*12,score=[0,0],joueur1=\"A\",joueur2=\"B\");tourner_plateau(j);assert j[\"plateau\"]==[4]*12"
+   ]
+  ],
+  "i24-7": [
+   [
+    "Cas 1",
+    "j=dict(n=1,score=[1,2],plateau=[3]*12,joueur1=\"A\",joueur2=\"B\");a=copie(j);assert a==j;assert a is not j;assert a[\"score\"] is not j[\"score\"];assert a[\"plateau\"] is not j[\"plateau\"]"
+   ]
+  ],
+  "m22-1": [
+   [
+    "Cas 1",
+    "import math as m, random as r;assert (exp,tanh,randrange,random)==(m.exp,m.tanh,r.randrange,r.random)"
+   ]
+  ],
+  "m22-2": [
+   [
+    "Cas 1",
+    "assert f(0,1)==0"
+   ],
+   [
+    "Cas 2",
+    "assert abs(f(1,2)-(1-tanh(.5)))<1e-10"
+   ]
+  ],
+  "m22-3": [
+   [
+    "Cas 1",
+    "assert abs(dicho(lambda x,t:x*x-t,2,0,2,1e-6)-2**.5)<=1e-6"
+   ],
+   [
+    "Cas 2",
+    "assert abs(dicho(lambda x,t:t-x,3,0,4,.001)-3)<=.001"
+   ],
+   [
+    "Cas 3",
+    "assert abs(dicho(lambda x,t:x,0,0,1,.001))<=.001"
+   ]
+  ],
+  "x22-1": [
+   [
+    "Cas 1",
+    "assert est_sans_rebroussement(list(\"D\"))==True"
+   ],
+   [
+    "Cas 2",
+    "assert est_sans_rebroussement(list(\"HD\"))==False"
+   ],
+   [
+    "Cas 3",
+    "assert est_sans_rebroussement(list(\"DB\"))==False"
+   ],
+   [
+    "Cas 4",
+    "assert est_sans_rebroussement(list(\"BDH\"))==True"
+   ],
+   [
+    "Cas 5",
+    "assert est_sans_rebroussement(list(\"DGD\"))==False"
+   ]
+  ],
+  "x22-2": [
+   [
+    "Cas 1",
+    "assert est_une_vallee(list(\"BDH\"))==True"
+   ],
+   [
+    "Cas 2",
+    "assert est_une_vallee(list(\"DHDBDH\"))==False"
+   ],
+   [
+    "Cas 3",
+    "assert est_une_vallee(list(\"BDGH\"))==False"
+   ],
+   [
+    "Cas 4",
+    "assert est_une_vallee(list(\"BHD\"))==False"
+   ]
+  ],
+  "x22-3": [
+   [
+    "Cas 1",
+    "assert voisin(2,3,H)==(2, 2)"
+   ],
+   [
+    "Cas 2",
+    "assert voisin(2,3,B)==(2, 4)"
+   ],
+   [
+    "Cas 3",
+    "assert voisin(2,3,G)==(1, 3)"
+   ],
+   [
+    "Cas 4",
+    "assert voisin(2,3,D)==(3, 3)"
+   ]
+  ],
+  "x22-4": [
+   [
+    "Cas 1",
+    "assert liste_des_points([D])==[(0,0),(1,0)]"
+   ],
+   [
+    "Cas 2",
+    "assert liste_des_points([B,D,H])==[(0,0),(0,1),(1,1),(1,0)]"
+   ]
   ]
  },
  "pre": {
@@ -1609,7 +2077,15 @@ const bank={
   "x24-12": "\nnl,nc=1,10\ni_ligne=0\nsol_p=[[-1,-1,0,-1,1,-1,-1,-1,-1,-1]]\ncle_l=[[1,2,3]]\ncle_c=[[] for _ in range(nc)]\ndef init_sol(nl,nc,v): return [[v]*nc for _ in range(nl)]\ndef copy_sol(sol): return [r[:] for r in sol]\ndef _cles(ligne):\n    r=[]; c=0\n    for v in ligne+[0]:\n        if v==1: c+=1\n        elif c: r.append(c); c=0\n    return r\ndef verif(sol_p,cle_l,cle_c):\n    return all(v in (0,1) for row in sol_p for v in row) and [_cles(row) for row in sol_p]==cle_l and [_cles(list(col)) for col in zip(*sol_p)]==cle_c\n\n",
   "x24-13": "\nnl,nc=1,10\ni_ligne=0\nsol_p=[[-1,-1,0,-1,1,-1,-1,-1,-1,-1]]\ncle_l=[[1,2,3]]\ncle_c=[[] for _ in range(nc)]\ndef init_sol(nl,nc,v): return [[v]*nc for _ in range(nl)]\ndef copy_sol(sol): return [r[:] for r in sol]\ndef _cles(ligne):\n    r=[]; c=0\n    for v in ligne+[0]:\n        if v==1: c+=1\n        elif c: r.append(c); c=0\n    return r\ndef verif(sol_p,cle_l,cle_c):\n    return all(v in (0,1) for row in sol_p for v in row) and [_cles(row) for row in sol_p]==cle_l and [_cles(list(col)) for col in zip(*sol_p)]==cle_c\n\n",
   "x24-14": "\nnl,nc=1,10\ni_ligne=0\nsol_p=[[-1,-1,0,-1,1,-1,-1,-1,-1,-1]]\ncle_l=[[1,2,3]]\ncle_c=[[] for _ in range(nc)]\ndef init_sol(nl,nc,v): return [[v]*nc for _ in range(nl)]\ndef copy_sol(sol): return [r[:] for r in sol]\ndef _cles(ligne):\n    r=[]; c=0\n    for v in ligne+[0]:\n        if v==1: c+=1\n        elif c: r.append(c); c=0\n    return r\ndef verif(sol_p,cle_l,cle_c):\n    return all(v in (0,1) for row in sol_p for v in row) and [_cles(row) for row in sol_p]==cle_l and [_cles(list(col)) for col in zip(*sol_p)]==cle_c\n\n",
-  "m24-23": "def initialiserViterbi(E,Obs0,K,N):\n    T=[[0]*N for _ in range(K)]; A=[[0]*N for _ in range(K)]\n    for i in range(K): T[i][0]=E[Obs0][i]; A[i][0]=-1\n    return T,A"
+  "m24-23": "def initialiserViterbi(E,Obs0,K,N):\n    T=[[0]*N for _ in range(K)]; A=[[0]*N for _ in range(K)]\n    for i in range(K): T[i][0]=E[Obs0][i]; A[i][0]=-1\n    return T,A",
+  "m22-1": "",
+  "m22-2": "from math import tanh",
+  "m22-3": "from math import tanh",
+  "m22-4": "from math import tanh",
+  "x22-1": "H,B,G,D=\"HBGD\"",
+  "x22-2": "H,B,G,D=\"HBGD\"",
+  "x22-3": "H,B,G,D=\"HBGD\"",
+  "x22-4": "H,B,G,D=\"HBGD\"\ndef voisin(x,y,d):\n    return x+(d==D)-(d==G), y+(d==B)-(d==H)"
  },
  "ref": {
   "x26-11": "def fn_efficace(s):\n    memo={}\n    def f(u):\n        if u not in memo:\n            a=G[u]\n            memo[u]=u if not a else f(a[0]) if len(a)==1 else (f(a[0]),f(a[1]))\n        return memo[u]\n    return f(s)",
@@ -1630,6 +2106,18 @@ const bank={
   "x24-1": "def cases_noires(cle_l):\n    return sum(sum(r) for r in cle_l)",
   "x24-2": "def compatibles(cle_l,cle_c):\n    return sum(sum(r) for r in cle_l)==sum(sum(r) for r in cle_c)",
   "x25-4": "def sauts_bien_formes(sauts,bonus):\n    for di,dj in sauts+[x for r in bonus.values() for x in r]:\n        if not (di>0 or di==0 and dj>0): return False\n    return True",
-  "x25-10": "def code_bonus(masque_bonus):\n    return sum(2**i for i,b in enumerate(masque_bonus) if b)"
+  "x25-10": "def code_bonus(masque_bonus):\n    return sum(2**i for i,b in enumerate(masque_bonus) if b)",
+  "c22-1": "def longueur(c,d):\n    return c.count(\"A\")*d",
+  "c22-4": "def contient_demi_tour(c):\n    a=0\n    for d in c+[\"A\"]:\n        if d==\"A\":\n            if a%4==2: return True\n            a=0\n        else: a+=1 if d==\"G\" else -1\n    return False",
+  "i24-4": "def tour_joueur1(jeu):\n    return jeu[\"n\"]%2==0",
+  "i24-5": "def tourner_plateau(jeu):\n    p=jeu[\"plateau\"]\n    jeu[\"plateau\"]=p[6:]+p[:6]",
+  "i24-7": "def copie(jeu):\n    return {k:v.copy() if isinstance(v,list) else v for k,v in jeu.items()}",
+  "m22-1": "from math import exp, tanh\nfrom random import randrange, random",
+  "m22-2": "def f(x,t):\n    return x-tanh(x/t)",
+  "m22-3": "def dicho(f,t,a,b,eps):\n    if f(a,t)==0: return a\n    if f(b,t)==0: return b\n    while b-a>2*eps:\n        m=(a+b)/2\n        if f(a,t)*f(m,t)<=0: b=m\n        else: a=m\n    return (a+b)/2",
+  "x22-1": "def est_sans_rebroussement(g):\n    p=B\n    for d in g+[H]:\n        if (p,d) in [(B,H),(H,B),(G,D),(D,G)]: return False\n        p=d\n    return True",
+  "x22-2": "def est_une_vallee(g):\n    monte=False\n    p=B\n    for d in g:\n        if d==G or (monte and d==B) or (p==B and d==H):return False\n        if d==H:monte=True\n        p=d\n    return p!=B",
+  "x22-3": "def voisin(x,y,d):\n    return x+(d==D)-(d==G), y+(d==B)-(d==H)",
+  "x22-4": "def liste_des_points(g):\n    p=[(0,0)]\n    for d in g:p.append(voisin(*p[-1],d))\n    return p"
  }
 };

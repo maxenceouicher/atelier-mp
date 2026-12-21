@@ -16,7 +16,7 @@ function exchange(worker,source,limit){
 async function api(path,{id,previous='',code='',custom=''}){
  if(path==='/solution')return {solution:bank.ref[id],check:bank.catalog.flatMap(s=>s.questions).find(x=>x.id===id).check};
  const tests=bank.tests[id]||[], base=[bank.pre[id]||'',previous,code].join('\n')+'\n';
- const worker=new Worker('./worker.js'),out=document.getElementById('output');
+ const worker=new Worker('./worker.js?v=4'),out=document.getElementById('output');
  try{
   if(out)out.textContent='Chargement de Python dans le navigateur…';
   await exchange(worker,null,90000);
@@ -24,7 +24,7 @@ async function api(path,{id,previous='',code='',custom=''}){
   if(path==='/run')return await exchange(worker,base+custom,5000);
   const results=[];
   for(const [label,test] of tests){
-   const r=await exchange(worker,base+test,2000);
+   const r=await exchange(worker,{source:base,test},2000);
    results.push({label,...r});
    if(r.timeout)break;
   }
