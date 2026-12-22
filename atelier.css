@@ -7,7 +7,6 @@
 .tools button:hover,#review button:hover{background:var(--hover)}
 #review button,#matches button{display:block;text-align:left;border:none;margin:5px 0}
 #preview{white-space:pre-wrap;overflow:auto;line-height:1.75}
-#lint{color:var(--red,#cf6048);font-size:12px}
 #output table{color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;table-layout:fixed}
 #output table th:first-child{width:32%}
 #output table th:last-child{width:17%}
@@ -17,8 +16,6 @@
 .summary h2{margin-top:0}
 .python-input{overflow:hidden}
 .python-input:focus-within{background:linear-gradient(var(--hover),var(--hover)) left var(--row,12px)/100% 21px no-repeat var(--editor)}
-.underline{position:absolute;left:12px;right:12px;height:20px;border-bottom:2px dashed #d25747;pointer-events:none}
-.underline:not([data-line]){display:none}
 body.fold #side,body.focus #side,body.wide #side,body.wide #statementPane,body.focus .subject-head,body.focus .answer>.muted,body.focus #help,body.wide .grip,body.focus .grip{display:none}
 body.focus #focusMode,body.wide #full{background:var(--text);color:var(--bg)}
 body.wide #view{display:block}
@@ -35,3 +32,13 @@ body.fold #view,body.focus #view{--rail:0px;grid-template-columns:var(--paper) m
 body.fold .grip:not(:last-child){display:none}
 }
 @media(min-width:651px) and (max-width:1000px){body.fold #view,body.focus #view{display:block}}
+#statement img{display:block;max-width:100%;height:auto;background:white;margin:14px auto;padding:6px;border-radius:4px;cursor:zoom-in}
+body:not(.light) #statement img{filter:invert(.90) hue-rotate(180deg)}
+#book pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#output>div{max-height:145px;overflow:auto;white-space:pre-wrap}
+#output>div+.verdict:not(:empty){border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+#output .verdict{white-space:normal}
+#output .verdict td{white-space:pre-wrap}
+#output .verdict b{font:600 14px/1.5 system-ui}
+#runVerdict:not(:empty){font-size:13px;font-weight:550;margin:8px 0;overflow-wrap:anywhere}
+#runVerdict.bad{color:#c45548}

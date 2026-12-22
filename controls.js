@@ -41,7 +41,7 @@ async function readBook(start=false){
  $('book').textContent='Chargement du sujet…';
  try{
   if(!books.has(key)){
-   const res=await fetch('annales/'+key+'.html');
+   const res=await fetch('annales/'+key+'.html?v=5');
    if(!res.ok)throw Error();
    books.set(key,await res.text())
   }
@@ -65,11 +65,11 @@ function jump(){
 }
 function showSheet(){
  request++;reading=false;$('statement').hidden=false;$('book').hidden=true;
- $('reading').textContent=subject?.category==='extrait'?'Lire l’extrait':'Sujet intégral';$('statementPane').scrollTop=0;
+ $('reading').textContent='Sujet intégral';$('statementPane').scrollTop=0;
 }
 $('reading').onclick=()=>reading?showSheet():readBook(true);
 $('jump').onclick=()=>reading?jump():readBook();
-$('book').onclick=e=>{
+$('statementPane').onclick=e=>{
  if(e.target.tagName!=='IMG')return;
  $('large').src=e.target.src;$('large').alt=e.target.alt;$('zoom').showModal()
 };

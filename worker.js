@@ -9,12 +9,8 @@ class Output:
         self.text = (self.text+s[-10000:])[-10000:]
         return len(s)
     def flush(self): pass
-def run(source, test='', lint=False):
+def run(source, test=''):
     details={}
-    if lint:
-        try: compile(source,'réponse','exec')
-        except SyntaxError as e: return json.dumps(dict(line=e.lineno, msg=e.msg))
-        return '{}'
     ns={'__name__':'__main__'}
     def note(key,value):
         try: details[key]=repr(value)[:180]
@@ -47,7 +43,7 @@ run
 `);
  onmessage=({data})=>{
    const start=performance.now();
-   try {postMessage({...JSON.parse(run(data.source??data,data.test||"",!!data.lint)),ms:Math.round(performance.now()-start)})}
+   try {postMessage({...JSON.parse(run(data.source??data,data.test||"")),ms:Math.round(performance.now()-start)})}
    catch(e){postMessage({error:String(e)})}
  };
  postMessage({ready:true});

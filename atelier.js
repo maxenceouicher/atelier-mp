@@ -5,7 +5,7 @@ const normal=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const byId=id=>allQ().find(x=>x.id===id);
 const family=s=>s.concours.split(' ')[0];
 const year=s=>s.concours.slice(-4);
-let exam=null, animation, lintWorker, lintTimer;
+let exam=null, animation;
 function go(id){
  const s=catalog.find(s=>s.questions.some(x=>x.id===id));
  if(s){openSubject(s.id);openQ(byId(id))}
@@ -79,36 +79,13 @@ function reportTests(out,a){
 }
 function editorTools(e){
  const box=e.parentElement;
- box.insertAdjacentHTML('beforeend','<div class="underline"></div>');
- const mark=box.lastChild;
  function caret(){
   const pos=e.selectionDirection==='backward'?e.selectionStart:e.selectionEnd;
   box.style.setProperty('--row',(12+21*(e.value.slice(0,pos).split('\n').length-1)-e.scrollTop)+'px');
-  if(mark.dataset.line)mark.style.top=(12+21*(mark.dataset.line-1)-e.scrollTop)+'px'
  }
  for(const evt of ['scroll','click','keyup','select','focus','selectionchange'])e.addEventListener(evt,caret);
  const input=e.oninput;
- e.oninput=()=>{input();caret();clearTimeout(lintTimer);mark.hidden=true;$('lint').textContent='';
- const text=e.value;
- lintTimer=setTimeout(async()=>{
-  if(!e.isConnected||!text.trim()||text.length>100000)return;
-  try{
-   if(!lintWorker){
-    const w=lintWorker=new Worker('worker.js?v=4');
-    w.ready=exchange(w,null,90000)
-   }
-   const w=lintWorker;await w.ready;
-   w.queue=(w.queue||Promise.resolve()).then(async()=>{
-    if(!e.isConnected||text!==e.value)return;
-    const a=await exchange(w,{source:text,lint:true},3000);
-    if(a.timeout){lintWorker=null;return}
-    if(e.isConnected&&text===e.value&&a.line){
-     mark.dataset.line=a.line;mark.hidden=false;caret();
-     $('lint').textContent='Ligne '+a.line+' · '+a.msg
-    }
-   });await w.queue
-  }catch{lintWorker?.terminate();lintWorker=null}
- },600)};
+ e.oninput=()=>{input();caret()};
  const old=e.onkeydown;
  e.onkeydown=ev=>{
   if(ev.key!=='Tab'||(!ev.shiftKey&&e.selectionStart===e.selectionEnd))return old?.(ev);
@@ -120,7 +97,7 @@ function editorTools(e){
   if(a===b)e.selectionStart=e.selectionEnd=Math.max(start,a+after.length-before.length);
   e.oninput()
  };
- caret();if(e.value!==q.signature)e.oninput()
+ caret()
 }
 document.addEventListener('keydown',ev=>{
  if(!q||document.querySelector('dialog[open]'))return;
@@ -156,7 +133,7 @@ function enhance(){
  if(!py)document.body.classList.remove('wide');
  if(mode&&hiddenTests())document.querySelectorAll('.qbtn').forEach(b=>{b.lastChild.textContent=b.lastChild.textContent.replace(' ✓','')});
  if(mode)exam.times[q.id]??=0;
- $('reading').textContent=reading?'Retour à la fiche':subject.category==='extrait'?'Lire l’extrait':'Sujet intégral';
+ $('reading').textContent=reading?'Retour à la fiche':'Sujet intégral';
  $('answer').scrollTop=0;
  $('answer').insertAdjacentHTML('afterbegin',`<div class="tools"><button id="nav" title="Afficher ou replier les questions">☰ Questions</button><button id="focusMode">Concentration</button>${py?'<button id="full">⛶ Plein écran</button><button id="insert" hidden>Insérer la sélection</button>':''}<span id="saved" role="status"></span></div>
  ${mode?`<div class="tools"><button id="flag">${exam.flags.has(q.id)?'⚑ À reprendre':'⚐ Marquer'}</button><label><input id="blind" type="checkbox" ${exam.hidden?'checked':''}> Masquer les tests</label></div>`:''}`);
@@ -170,9 +147,8 @@ function enhance(){
   const fullLabel=()=>$('full').textContent=document.body.classList.contains('wide')?'Quitter le plein écran':'⛶ Plein écran';
   fullLabel();$('full').onclick=()=>{document.body.classList.toggle('wide');fullLabel();$('answer').scrollTop=0;$('code').focus()};
   $('insert').onclick=()=>{const e=$('code');e.setRangeText(snippet,e.selectionStart,e.selectionEnd,'end');e.oninput();e.focus();$('insert').hidden=true};
-  $('validate').hidden=hiddenTests();
+  $('validate').hidden=hiddenTests()||!q.auto;
   if(hiddenTests())$('answer').querySelector('.tag').textContent='Question '+q.number+' · Python';
-  document.querySelector('.editor').insertAdjacentHTML('afterend','<div id="lint" role="status"></div>');
   const out=$('output');out.insertAdjacentHTML('beforebegin','<details id="consoleBox" open><summary>Console</summary></details>');$('consoleBox').append(out);
   editorTools($('code'))
  }
