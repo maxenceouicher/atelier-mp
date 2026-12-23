@@ -150,6 +150,7 @@ function enhance(){
   $('validate').hidden=hiddenTests()||!q.auto;
   if(hiddenTests())$('answer').querySelector('.tag').textContent='Question '+q.number+' · Python';
   const out=$('output');out.insertAdjacentHTML('beforebegin','<details id="consoleBox" open><summary>Console</summary></details>');$('consoleBox').append(out);
+  showFunctions(functionContext(q.id));
   editorTools($('code'))
  }
  $('text').insertAdjacentHTML('afterend','<div id="preview"></div><small class="muted">Formules entre $…$ ou $$…$$</small>');

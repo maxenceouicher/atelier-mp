@@ -42,3 +42,7 @@ body:not(.light) #statement img{filter:invert(.90) hue-rotate(180deg)}
 #output .verdict b{font:600 14px/1.5 system-ui}
 #runVerdict:not(:empty){font-size:13px;font-weight:550;margin:8px 0;overflow-wrap:anywhere}
 #runVerdict.bad{color:#c45548}
+#functions{font-size:12px;color:var(--muted);margin:8px 0;padding:7px 0}
+#functions summary{font-size:13px;font-weight:500}
+#functions div{margin:8px 0}
+#functions code{display:inline-block;background:var(--editor);color:var(--text);border-radius:4px;padding:2px 5px;margin:2px 0;overflow-wrap:anywhere;max-width:100%}
